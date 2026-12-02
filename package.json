@@ -1,0 +1,18 @@
+{
+  "name": "team-board-coursework", "private": true,
+  "workspaces": ["client", "server", "session01/team-board-vague", "session01/team-board-structured"],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w server\" \"npm run dev -w client\"",
+    "db:setup": "npm run db:setup -w server",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "eslint .",
+    "test": "npm run test -w server",
+    "test:e2e": "node scripts/e2e.mjs",
+    "dev:vague": "npm run dev -w team-board-vague",
+    "dev:structured": "npm run dev -w team-board-structured"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1", "typescript-eslint": "8.48.1", "eslint": "9.39.1",
+    "concurrently": "9.2.1", "typescript": "5.9.3", "@playwright/test": "1.57.0"
+  }
+}

@@ -1,0 +1,23 @@
+import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import request from 'supertest';
+import { PrismaClient } from '@prisma/client';
+import { app } from '../src/app.js';
+const db=new PrismaClient();
+beforeEach(async()=>{await db.task.deleteMany();});
+afterAll(async()=>{await db.$disconnect();});
+describe('Task API against isolated SQLite test.db',()=>{
+ it('starts with empty list',async()=>{const r=await request(app).get('/api/tasks');expect(r.status).toBe(200);expect(r.body).toEqual([]);});
+ it('creates, trims and persists a task',async()=>{const r=await request(app).post('/api/tasks').send({title:'  PRD  ',assignee:' Lan '});expect(r.status).toBe(201);expect(r.body).toMatchObject({title:'PRD',assignee:'Lan',status:'todo'});expect(await db.task.findUnique({where:{id:r.body.id}})).toMatchObject({title:'PRD'});expect(Number.isNaN(Date.parse(r.body.createdAt))).toBe(false);});
+ it.each(['','   ','x'.repeat(81)])('rejects invalid title %j without writing',async title=>{const r=await request(app).post('/api/tasks').send({title});expect(r.status).toBe(400);expect(typeof r.body.error).toBe('string');expect(await db.task.count()).toBe(0);});
+ it('accepts exactly 80 characters',async()=>{expect((await request(app).post('/api/tasks').send({title:'x'.repeat(80)})).status).toBe(201);});
+ it('reads one task',async()=>{const t=await db.task.create({data:{title:'Read'}});const r=await request(app).get(`/api/tasks/${t.id}`);expect(r.status).toBe(200);expect(r.body.title).toBe('Read');});
+ it('updates title, assignee, status without replacing creation date',async()=>{const t=await db.task.create({data:{title:'Before'}});const r=await request(app).put(`/api/tasks/${t.id}`).send({title:'After',assignee:'Minh',status:'done'});expect(r.status).toBe(200);expect(r.body).toMatchObject({title:'After',assignee:'Minh',status:'done',createdAt:t.createdAt.toISOString()});});
+ it('rejects invalid update and preserves previous value',async()=>{const t=await db.task.create({data:{title:'Keep'}});expect((await request(app).put(`/api/tasks/${t.id}`).send({title:'',status:'doing'})).status).toBe(400);expect((await db.task.findUniqueOrThrow({where:{id:t.id}})).title).toBe('Keep');});
+ it('rejects unknown status',async()=>{expect((await request(app).post('/api/tasks').send({title:'Bad',status:'blocked'})).status).toBe(400);});
+ it('rejects unrecognised properties',async()=>{expect((await request(app).post('/api/tasks').send({title:'Bad',ownerId:1})).status).toBe(400);});
+ it('deletes from database and read endpoint',async()=>{const t=await db.task.create({data:{title:'Delete'}});expect((await request(app).delete(`/api/tasks/${t.id}`)).status).toBe(204);expect(await db.task.findUnique({where:{id:t.id}})).toBeNull();expect((await request(app).get(`/api/tasks/${t.id}`)).status).toBe(404);});
+ it('returns 404 for missing update and delete',async()=>{expect((await request(app).put('/api/tasks/2147483647').send({title:'Missing'})).status).toBe(404);expect((await request(app).delete('/api/tasks/2147483647')).status).toBe(404);});
+ it.each(['abc','0','-1','1.5','2147483648','9007199254740992'])('rejects malformed id %s',async id=>{expect((await request(app).get(`/api/tasks/${id}`)).status).toBe(400);});
+ it('returns JSON 400 for malformed JSON',async()=>{const r=await request(app).post('/api/tasks').set('Content-Type','application/json').send('{oops');expect(r.status).toBe(400);expect(r.body).toEqual({error:'Invalid JSON'});});
+ it('health checks the database',async()=>{const r=await request(app).get('/health');expect(r.status).toBe(200);expect(r.body).toEqual({status:'ok',db:'ok'});});
+});
