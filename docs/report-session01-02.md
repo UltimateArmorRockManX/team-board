@@ -1,5 +1,7 @@
 # Báo cáo thực hành Session 1 và Session 2
 
+> Báo cáo checkpoint M0/M1 được giữ theo kết quả lúc chuẩn bị S1–2 (21 API tests, 3 E2E). Source và PRD hiện đã phát triển tiếp S3–10; xem [kết quả cuối](evidence/verification.md) và [tiến độ](course-progress.md).
+
 **Khóa học:** The Modern AI Software Developer — Course 4.
 **Ngày chuẩn bị:** 02/12/2026 (Asia/Bangkok).
 **Đề tài đề xuất:** Team Board — quản lý công việc nhóm sinh viên.
