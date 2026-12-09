@@ -1,0 +1,7 @@
+{
+  "tool": "axe-core via Playwright",
+  "viewport": "1280x900",
+  "violations": [],
+  "passes": 23,
+  "incomplete": 1
+}
