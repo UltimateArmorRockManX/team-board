@@ -1,0 +1,49 @@
+[
+  {
+    "server": {
+      "name": "Playwright",
+      "version": "1.66.0-alpha-2026-11-18"
+    },
+    "toolCount": 25
+  },
+  {
+    "tool": "browser_navigate",
+    "isError": false,
+    "text": "### Ran Playwright code\n```js\nawait page.goto('http://127.0.0.1:5173');\n```\n### Page\n- Page URL: http://127.0.0.1:5173/\n- Page Title: Team Board\n- Console: 1 errors, 0 warnings\n### Snapshot\n- [Snapshot](.playwright-mcp\\page-2026-12-02T16-59-36-933Z.yml)\n### Events\n- New console entries: .playwright-mcp\\console-2026-12-02T16-59-36-740Z.log#L1-L2"
+  },
+  {
+    "tool": "browser_fill_form",
+    "isError": false,
+    "text": "### Ran Playwright code\n```js\nawait page.locator('form label:has-text(\"Tiêu đề\") input').fill('MCP Feature 4 1796230776936');\nawait page.locator('form label:has-text(\"Người phụ trách\") input').fill('MCP demo');\nawait page.locator('input[type=\"date\"]').fill('2026-12-15');\n```\n### Page\n- Page URL: http://127.0.0.1:5173/\n- Page Title: Team Board\n- Console: 1 errors, 0 warnings\n### Events\n- New console entries: .playwright-mcp\\console-2026-12-02T16-59-36-740Z.log#L3"
+  },
+  {
+    "tool": "browser_click",
+    "isError": false,
+    "text": "### Ran Playwright code\n```js\nawait page.locator('form button').click();\n```\n### Page\n- Page URL: http://127.0.0.1:5173/\n- Page Title: Team Board\n- Console: 1 errors, 0 warnings\n### Snapshot\n- [Snapshot](.playwright-mcp\\page-2026-12-02T16-59-38-075Z.yml)"
+  },
+  {
+    "tool": "browser_select_option",
+    "isError": false,
+    "text": "### Ran Playwright code\n```js\nawait page.locator('.toolbar label:has-text(\"Sắp xếp\") select').selectOption('due');\n```\n### Page\n- Page URL: http://127.0.0.1:5173/\n- Page Title: Team Board\n- Console: 1 errors, 0 warnings\n### Snapshot\n- [Snapshot](.playwright-mcp\\page-2026-12-02T16-59-38-102Z.yml)"
+  },
+  {
+    "tool": "browser_evaluate",
+    "isError": false,
+    "text": "### Result\n{\n  \"found\": true,\n  \"sort\": \"due\"\n}\n### Ran Playwright code\n```js\nawait page.evaluate('() => ({ found: document.body.innerText.includes(\"MCP Feature 4 1796230776936\"), sort: document.querySelector(\\'.toolbar label:last-of-type select\\').value })');\n```"
+  },
+  {
+    "tool": "browser_take_screenshot",
+    "isError": false,
+    "text": "### Result\n- [Screenshot of full page](docs\\evidence\\session05-mcp.png)\n### Ran Playwright code\n```js\n// Screenshot full page and save it as docs\\evidence\\session05-mcp.png\nawait page.screenshot({\n  fullPage: true,\n  path: 'docs\\\\evidence\\\\session05-mcp.png',\n  scale: 'css',\n  type: 'png'\n});\n```"
+  },
+  {
+    "tool": "browser_click",
+    "isError": false,
+    "text": "### Ran Playwright code\n```js\nawait page.locator('article[aria-label=\"MCP Feature 4 1796230776936\"] button:has-text(\"Xóa\")').click();\n```\n### Page\n- Page URL: http://127.0.0.1:5173/\n- Console: 1 errors, 0 warnings\n### Modal state\n- [\"confirm\" dialog with message \"Xóa công việc \"MCP Feature 4 1796230776936\"?\"]: can be handled by browser_handle_dialog\n### Snapshot\n- [Snapshot](.playwright-mcp\\page-2026-12-02T16-59-38-751Z.yml)"
+  },
+  {
+    "tool": "browser_handle_dialog",
+    "isError": false,
+    "text": "### Page\n- Page URL: http://127.0.0.1:5173/\n- Page Title: Team Board\n- Console: 1 errors, 0 warnings"
+  }
+]
