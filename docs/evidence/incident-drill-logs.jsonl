@@ -1,0 +1,8 @@
+{"level":30,"event":"listening","port":3031}
+{"level":30,"event":"request","requestId":"060d736b-7247-474f-9c7f-46bab5181796","method":"GET","path":"/health","status":200,"durationMs":14.21}
+{"level":30,"event":"listening","port":3031}
+{"level":50,"event":"request","requestId":"75da5a90-e31f-4ea3-bc23-8215c5a876d8","method":"GET","path":"/health","status":503,"durationMs":27.8}
+{"level":30,"event":"listening","port":3031}
+{"level":30,"event":"request","requestId":"a32e4655-8252-45af-a0d3-f679b679bff6","method":"GET","path":"/health","status":200,"durationMs":10.67}
+{"level":30,"event":"request","requestId":"948377a8-2b0c-4f3b-8747-1a8f5fcc976d","method":"POST","path":"/api/tasks","status":201,"durationMs":17.66}
+{"level":30,"event":"request","requestId":"3ff8bb8a-4650-4809-9252-94fbc7a8a6de","method":"DELETE","path":"/api/tasks/1","status":204,"durationMs":2.39}

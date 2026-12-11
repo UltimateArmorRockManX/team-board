@@ -1,0 +1,46 @@
+{
+  "environment": "Isolated LOCAL drill.db, not production; agent-injected fault",
+  "timeline": [
+    {
+      "time": "2026-12-02T16:37:10.236Z",
+      "event": "Baseline healthy",
+      "evidence": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "db": "ok"
+        }
+      }
+    },
+    {
+      "time": "2026-12-02T16:37:10.599Z",
+      "event": "Injected isolated configuration fault; detected DB outage",
+      "evidence": {
+        "status": 503,
+        "body": {
+          "error": "Database unavailable",
+          "requestId": "75da5a90-e31f-4ea3-bc23-8215c5a876d8"
+        }
+      }
+    },
+    {
+      "time": "2026-12-02T16:37:10.948Z",
+      "event": "Restored previous configuration; health recovered",
+      "evidence": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "db": "ok"
+        }
+      }
+    },
+    {
+      "time": "2026-12-02T16:37:10.979Z",
+      "event": "Main flow confirmed",
+      "evidence": {
+        "create": 201,
+        "delete": 204
+      }
+    }
+  ]
+}
