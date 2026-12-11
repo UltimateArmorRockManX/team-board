@@ -1,0 +1,9 @@
+{
+  "tool": "Team Board source policy scan",
+  "scope": [
+    "server/src",
+    "client/src"
+  ],
+  "findings": [],
+  "limitation": "Three prohibited patterns only; not a general vulnerability scanner or Semgrep replacement."
+}
