@@ -1,0 +1,30 @@
+{
+  "preparedDates": "2026-12-02/2026-12-03",
+  "timezone": "Asia/Bangkok",
+  "environment": {
+    "node": "22.19.0",
+    "npm": "9.8.0",
+    "os": "Windows"
+  },
+  "checks": {
+    "cleanInstall": true,
+    "sqliteMigrations": true,
+    "build": true,
+    "lint": true,
+    "apiTests": 47,
+    "frontendTests": 15,
+    "bugHuntTests": 8,
+    "e2eTests": 8,
+    "mcpWrapperTargetedTest": true,
+    "postgresSchemaValidate": true,
+    "productionBuild": true,
+    "localIncidentDrill": true
+  },
+  "knownLimitations": [
+    "No GitHub Actions run or human PR review",
+    "No public deployment or managed PostgreSQL runtime verification",
+    "Full dependency audit retains 4 high Prisma CLI toolchain entries",
+    "No user interviews or peer evaluations",
+    "No local Semgrep or Lighthouse run"
+  ]
+}

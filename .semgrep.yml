@@ -1,0 +1,20 @@
+rules:
+  - id: team-board-no-eval
+    languages: [javascript, typescript]
+    message: Do not execute text as code.
+    severity: ERROR
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+  - id: team-board-no-unsafe-sql
+    languages: [javascript, typescript]
+    message: Use parameterized Prisma queries.
+    severity: ERROR
+    pattern-either:
+      - pattern: $DB.$queryRawUnsafe(...)
+      - pattern: $DB.$executeRawUnsafe(...)
+  - id: team-board-no-html-injection
+    languages: [javascript, typescript]
+    message: Render user content as text.
+    severity: ERROR
+    pattern: <$TAG ... dangerouslySetInnerHTML={$VALUE} ... />

@@ -1,0 +1,92 @@
+name: Team Board CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.19.0'
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npm run db:setup
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test
+      - run: npm run security:check
+      - run: npx playwright install --with-deps chromium
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: .cache/ms-playwright
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence
+          path: |
+            docs/evidence/
+            docs/demo-backup.webm
+            test-results/
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.19.0'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --legacy-peer-deps
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Full dependency audit (known Prisma CLI advisory, tracked in report)
+        continue-on-error: true
+        run: npm audit --json > docs/evidence/ci-full-audit.json
+      - run: pip install semgrep==1.187.0
+      - run: semgrep scan --config .semgrep.yml --config p/typescript --config p/javascript --error --json --output docs/evidence/semgrep.json server/src client/src
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-evidence
+          path: docs/evidence/
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: board
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: board_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://board:ci-only-password@127.0.0.1:5432/board_ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.19.0'
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npm run db:validate:production
+      - run: npm run build:production
+      - run: npm run db:deploy:production
+      - run: node scripts/production-smoke.mjs
+        env:
+          NODE_ENV: production
+          ALLOWED_ORIGINS: https://board.example
+          WRITE_TOKEN: ci-only-not-a-secret-32-characters-minimum

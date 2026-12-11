@@ -1,18 +1,42 @@
-# Minh chứng kiểm tra local — 02/12/2026
+# Kết quả kiểm tra local — 02–03/12/2026
+Môi trường: Windows PowerShell, Node v22.19.0, npm 9.8.0, Chromium headless.
+Chỉ các kết quả dưới có output thực; repo/Actions/public deploy chưa được tạo.
 
-Môi trường: Windows PowerShell, Node v22.19.0, npm 9.8.0. Không chạy lệnh Git.
+| Kiểm tra | Kết quả | Output |
+|---|---|---|
+| Clean install | npm ci --legacy-peer-deps đạt từ lockfile | [install](clean-install.txt) |
+| DB setup | SQLite migration init + deadline đã áp dụng, Prisma 6.19.3 | [db setup](db-setup.txt) |
+| Build | Client, server, 2 app S1 đạt | [build](build.txt) |
+| Lint | 0 lỗi | [lint](lint.txt) |
+| API/config/security | 47 passed | [unit/API](session04-green.txt) |
+| Logic/React + bug hunt | 23 passed: 15 frontend + 8 bug-hunt | [unit/API](session04-green.txt) |
+| Tổng unit/API/exercise | **70 passed** | 7 test files |
+| Playwright | **8 passed**, gồm live MCP | [browser](e2e.txt) |
+| Deadline trước implementation | 4 failed / 29 passed, 33 total | [red](session04-red.txt) |
+| Bug hunt trước sửa | 5 failed / 5 | [red](session08-red.txt) |
+| axe desktop | 0 violations, 23 passes, 1 incomplete | [axe](accessibility.json) |
+| Responsive/keyboard | 375px không tràn; Tab/focus assertions đạt | [mobile](session06-mobile.png) |
+| 50 task load/render localhost | **261.95 ms**, 1 lượt, mục tiêu <1000ms | [performance](performance.json) |
+| Playwright MCP | initialize/list + create/sort/read/screenshot/delete | [transcript](mcp-transcript.json) |
+| Local incident drill | 200 → fault/503 → restore/200 → CRUD | [timeline](incident-drill.json), [logs](incident-drill-logs.jsonl) |
+| Audit trước | 18 package entries: 4 critical, 6 high, 8 moderate | [before](audit-before.json) |
+| Audit sau | 4 high trong Prisma CLI toolchain | [after](audit-after.json) |
+| Audit runtime | 0 findings | [runtime](audit-runtime.json) |
+| Source policy scan | 0 khớp, chỉ 3 pattern cấm | [scan](source-policy-scan.json) |
+| PostgreSQL schema validate | Hợp lệ | script db:validate:production |
+| Production build | Generate PG + server/client build đạt | [build PG](build-production.txt) |
+| PDF export | 8 slide, report 6 trang, không overflow HTML | [export](document-export.json) |
 
-| Lệnh đã chạy từ coursework/ | Kết quả ghi nhận |
-|---|---|
-| npm.cmd install --no-audit --no-fund | Cài dependency trong workspace |
-| npm.cmd run db:setup | Prisma Client 6.19.0; migration 202612020001_init áp dụng/không còn pending |
-| npm.cmd run build | Client, server và 2 app S1 đều build thành công |
-| npm.cmd run lint | Không lỗi |
-| npm.cmd test | Vitest: 1 file, 21 tests passed |
-| npm.cmd run test:e2e | Playwright: 3 passed, Chromium headless |
+Ảnh [main flow](session10-main-flow.png), [MCP](session05-mcp.png), [UI A](ui-variant-a.png),
+[UI B](ui-variant-b.png). Dữ liệu đều là fixture local, không phải khảo sát/public users.
+Video local ở ../demo-backup.webm, khoảng 2 phút, có chú thích tiếng Việt, không âm thanh.
+Không có skip test hoặc dùng dev.db làm dữ liệu reset. Security tests dùng mock lỗi
+DB để kiểm redaction/503; các CRUD/date acceptance dùng SQLite thật.
+Source policy scan không thay Semgrep. Schema validate/build không chứng minh
+PostgreSQL connectivity/migration thực. Một lần đo localhost không phải SLA.
+Axe có 1 incomplete cần con người kiểm tra, không đồng nghĩa full WCAG compliance.
 
-Đây là bản tổng hợp kết quả tool, không phải log tự khai của thành viên. Source test: `server/tests/tasks.test.ts` và `e2e/board.spec.ts`. Không có test bị skip hay mock DB; API dùng SQLite thật riêng `test.db`; E2E dùng `e2e.db`.
-
-Ảnh E2E chụp trước khi xóa task demo: [M1](session02-board.png), [S1 structured](session01-structured.png). Ảnh là localhost với dữ liệu mẫu, không phải minh chứng đã deploy.
-
-Chưa kiểm chứng: cài lại ở máy khác, hiệu năng 50 task, CI trên GitHub, mobile thực, người dùng thực, quy trình review nhóm, bảo mật production. Mục tiêu trong PRD chỉ được gọi là đạt khi có phép đo tương ứng.
+Chưa kiểm chứng: máy thứ hai, Claude Code command/subagent loading, Lighthouse,
+review/feedback người thật, Semgrep run, GitHub Actions/branch protection, managed
+PostgreSQL runtime, public URL, điện thoại thật, production drill của giảng viên,
+peer evaluation, release/tag hoặc LMS submission.

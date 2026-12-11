@@ -1,58 +1,81 @@
-# Team Board — bài làm Course 4
+# Team Board — bài làm Course 4, Session 1–10
+Ứng dụng quản lý công việc nhóm: CRUD, ba trạng thái, lọc assignee, tìm tiêu đề,
+deadline/quá hạn và sắp xếp. Đã chuẩn bị mã nguồn, báo cáo và demo xuyên 10 session.
+[Trạng thái nghiệm thu từng session](docs/course-progress.md) ghi rõ phần local
+đã chạy và phần cần nhóm/GitHub/hosting. Chưa có public URL.
 
-Team Board là dự án bảng quản lý công việc cho nhóm sinh viên. Session 1 nghiên cứu cách diễn đạt prompt; Session 2 xây dựng đặc tả và ứng dụng full-stack CRUD.
-
-Nội dung nộp: [báo cáo Session 1–2](docs/report-session01-02.md), [so sánh prompt](session01/lab01-notes.md), [problem statement](docs/problem-statement.md), [PRD](docs/PRD.md) và mã nguồn.
-
-## Chạy trên Windows PowerShell
-Node.js 22+, npm. Mở terminal tại thư mục `coursework` trong workspace:
+## Chạy local trên Windows PowerShell
+Node 22.19+, npm. Từ thư mục coursework:
 ```powershell
-Set-Location D:\Work\Course4_ModernAISoftwareDeveloper_Materials\coursework
-npm.cmd ci
+npm.cmd ci --legacy-peer-deps
 npm.cmd run db:setup
 npm.cmd run dev
 ```
-Mở http://127.0.0.1:5173. API chạy ở http://127.0.0.1:3001; health: http://127.0.0.1:3001/health. Dừng bằng Ctrl+C.
-`npm.cmd` tránh lỗi ExecutionPolicy của npm.ps1; không cần đổi cấu hình PowerShell. Lần đầu cần mạng để tải package. Lockfile được lưu để cài lại đúng phiên bản.
+Mở http://127.0.0.1:5173. API http://127.0.0.1:3001, health /health.
+Ctrl+C dừng. Không cần .env; script dùng dev.db. Biến shell/hosting mới được đọc,
+.env.example là tài liệu cấu hình. npm.cmd tránh ExecutionPolicy của npm.ps1.
 
-Scripts tự cung cấp SQLite URL mặc định; không cần tạo `.env`. `.env.example` ghi các cấu hình mẫu. Dữ liệu local nằm ở `server/prisma/dev.db`, không commit. `PORT` có thể ghi đè API, nhưng khi đổi cần cập nhật cả Vite proxy; mặc định giữ 3001.
-
-## Hai phiên bản Session 1
-Chạy mỗi lệnh trong một terminal từ coursework/:
-```powershell
-npm.cmd run dev:vague
-npm.cmd run dev:structured
-```
-Vague: http://127.0.0.1:5174; structured: http://127.0.0.1:5175. Bản vague cố ý tối thiểu để quan sát thiếu yêu cầu, dữ liệu mất sau reload. Structured dùng localStorage; dữ liệu không chia sẻ giữa trình duyệt.
+Nếu hệ thống có enterprise root CA và Node báo lỗi certificate, dùng terminal này:
+`$env:NODE_OPTIONS = '--use-system-ca'`; giữ xác minh TLS.
+Không cần thay setting npm/global. Cài đặt dùng --legacy-peer-deps vì npm 9 có lỗi
+resolution với nhóm workspace/peer dependency hiện tại; lockfile đã lưu.
 
 ## Kiểm tra
 ```powershell
 npm.cmd run build
 npm.cmd run lint
 npm.cmd test
-```
-21 test API dùng `server/prisma/test.db`, xóa task **chỉ trong DB test** trước từng test. Dev DB không bị test sử dụng.
-
-Lần đầu cài Chromium **trong workspace** rồi chạy E2E:
-```powershell
+npm.cmd run security:check
 $env:PLAYWRIGHT_BROWSERS_PATH = Join-Path (Get-Location) '.cache/ms-playwright'
 node node_modules/@playwright/test/cli.js install chromium
 npm.cmd run test:e2e
+npm.cmd run drill
 ```
-E2E tự chạy/dừng cả ba web app, migrate `e2e.db` riêng. Đóng dev servers trước để tránh trùng cổng. E2E tạo ảnh trong `docs/evidence/`; không thao tác dev DB. Không chạy đồng thời nhiều test API cùng một test.db.
+Unit/API dùng test.db; E2E tự migrate và reset **chỉ e2e.db**; drill dùng drill.db.
+Dev.db giữ dữ liệu người dùng. Đóng dev servers trước E2E tránh trùng cổng.
+[Output và số liệu cuối](docs/evidence/verification.md).
+Semgrep và PostgreSQL integration có workflow, chưa có Actions run.
+Audit runtime hiện không có findings; full toolchain còn 4 high Prisma, xem report.
 
-## Cấu trúc
-| Đường dẫn | Nội dung |
+## Session 1: hai prompt
+`npm.cmd run dev:vague` → 5174, mất dữ liệu sau reload.
+`npm.cmd run dev:structured` → 5175, có validation/localStorage.
+Đây là hai biến thể của bài tập, không phải kết quả benchmark nhiều model.
+
+## Tài liệu cho 10 session
+| Session | Nội dung bài làm |
 |---|---|
-| client/ | React/Vite/TypeScript/CSS, trang CRUD |
-| server/ | Express/zod/Prisma/SQLite, migration và test API |
-| session01/ | Hai app, prompts, ghi chép so sánh |
-| docs/problem-statement.md | M0 theo template |
-| docs/PRD.md | 5 Must stories, acceptance criteria, scope |
-| CLAUDE.md | Lệnh, cấu trúc, quy ước làm việc cho agent |
-| docs/report-session01-02.md | Báo cáo để người học rà soát và trình giảng viên |
+| 1 | [Prompt comparison](session01/lab01-notes.md), [prompts](session01/prompts.md), [M0](docs/problem-statement.md) |
+| 2 | [Báo cáo M0/M1](docs/report-session01-02.md), [PRD](docs/PRD.md), [agent context](CLAUDE.md) |
+| 3 | [Plan/build/verify](docs/session03-plan-build-verify.md), [PR lọc](docs/pr-us03-filter.md), [PR search](docs/pr-us04-search.md) |
+| 4 | [Testing/TDD/CI](docs/session04-testing.md) |
+| 5 | [Automations + MCP](docs/automations.md), [F4 PR](docs/pr-feature04-sort.md) |
+| 6 | [UI/MVP/a11y](docs/session06-mvp.md), [variants](docs/ui-variants.html), [feedback backlog](docs/mvp-feedback.md) |
+| 7 | [Security report](docs/security-report.md) |
+| 8 | [Review comparison](docs/review-comparison.md), [bug hunt](docs/bug-hunt.md) |
+| 9 | [Deploy status](docs/session09-deploy.md), [runbook](docs/runbook.md), [postmortem](docs/postmortem-drill.md) |
+| 10 | [Demo Day/Q&A](docs/session10-demo-day.md), [final report](docs/final-report.md), [slides PDF](docs/demo-day.pdf), [backup video](docs/demo-backup.webm) |
 
-## Giới hạn hiện tại
-Chạy localhost, chưa xác thực/phân quyền; chưa public deployment. CRUD + trạng thái đã có; lọc/tìm kiếm/hạn chưa có. Chưa khảo sát người dùng, chưa xác nhận README trên máy thành viên khác. Chưa có minh chứng PR, collaborator hoặc protected main. Xem [kết quả kiểm tra](docs/evidence/verification.md).
+[Nhật ký agent](logs/agent-worklog.md), [hướng dẫn log cá nhân](logs/individual-guide.md),
+[checklist trước nộp](docs/submission-checklist.md), [Git do người học thực hiện](docs/git-guide.md).
 
-Prisma 6 được pin để giữ cấu hình SQLite của lab; tham chiếu [tài liệu v6](https://www.prisma.io/docs/orm/v6/overview/databases/sqlite). Mount React dùng [createRoot](https://react.dev/reference/react-dom/client/createRoot). Không coi các dependency được pin là bản mới nhất.
+## Kiến trúc và deploy
+Local: Browser → React/Vite proxy → Express → Prisma/SQLite.
+Production đã chuẩn bị: static frontend Vercel → backend Render → PostgreSQL.
+[render.yaml](render.yaml), [vercel.json](vercel.json), [.env.example](.env.example),
+[workflow](.github/workflows/ci.yml), [runbook đầy đủ](docs/runbook.md).
+
+`npm.cmd run build:production` generate Prisma PostgreSQL + build.
+`npm.cmd run db:deploy:production` chỉ chạy khi có DB env thật.
+Sau build:production, local dùng `npm.cmd run db:setup` để regenerate SQLite.
+Không áp migration SQLite lên PostgreSQL.
+
+## Nhóm, URL và giới hạn
+Tên nhóm/thành viên/MSSV/phân vai: chưa cung cấp. Mọi vai trò chỉ là đề xuất,
+không xác nhận đã có đóng góp/PR/review người thật.
+Public frontend/backend/repo/release URL: chưa có.
+Bảng public đọc được mọi nội dung demo; shared token cho ghi mọi task. Chưa auth
+theo người, private board, realtime, pagination, rate limit, hay kiểm soát sửa
+đồng thời. Không dùng dữ liệu nhạy cảm; chỉ local/demo trong khóa học.
+
+Bộ tài liệu Session01–10 ở thư mục cha là nguồn đề bài được giữ nguyên.

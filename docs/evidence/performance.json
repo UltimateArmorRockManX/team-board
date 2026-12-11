@@ -1,0 +1,8 @@
+{
+  "environment": "localhost Vite development server, Chromium, Windows",
+  "tasks": 50,
+  "runs": 1,
+  "durationMs": 223.52,
+  "targetMs": 1000,
+  "scope": "navigation to rendered 50 cards; not production latency or a benchmark distribution"
+}

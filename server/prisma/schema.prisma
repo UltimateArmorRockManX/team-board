@@ -11,4 +11,5 @@ model Task {
   assignee String @default("")
   status String @default("todo")
   createdAt DateTime @default(now())
+  dueDate String?
 }

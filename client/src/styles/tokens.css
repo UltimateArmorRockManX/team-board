@@ -1,0 +1,9 @@
+:root {
+  --ink: #183349; --muted: #526677; --paper: #fff; --canvas: #f3f5f4;
+  --primary: #175b56; --accent: #bcf17b; --line: #c3d0cd; --column: #e7eeeb;
+  --danger: #92342c; --danger-bg: #fff0e9; --focus: #8b4c00;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px;
+  --text-body: 15px; --text-small: 13px; --heading: 20px; --display: clamp(32px, 5vw, 54px);
+  --radius: 12px;
+}

@@ -1,0 +1,10 @@
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+const action = process.argv[2];
+if (!['generate', 'migrate', 'validate'].includes(action)) throw new Error('Expected generate, migrate, or validate');
+if (action === 'migrate' && !/^postgres(ql)?:\/\//.test(process.env.DATABASE_URL ?? '')) throw new Error('Set PostgreSQL DATABASE_URL in hosting secrets');
+const cli = fileURLToPath(new URL('../../node_modules/prisma/build/index.js', import.meta.url));
+const args = action === 'migrate' ? ['migrate', 'deploy'] : [action];
+const env = { ...process.env, DATABASE_URL: process.env.DATABASE_URL ?? 'postgresql://sample:sample@127.0.0.1:5432/board', PRISMA_HIDE_UPDATE_MESSAGE: '1' };
+const result = spawnSync(process.execPath, [cli, ...args, '--schema', 'prisma-postgres/schema.prisma'], { cwd: fileURLToPath(new URL('../', import.meta.url)), env, stdio: 'inherit' });
+process.exit(result.status ?? 1);

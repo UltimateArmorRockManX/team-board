@@ -1,0 +1,8 @@
+{
+  "file": "docs/demo-backup.webm",
+  "durationSeconds": 120.12,
+  "environment": "localhost with sample data",
+  "captions": "Vietnamese",
+  "audio": false,
+  "verification": "ffmpeg metadata; recorded via Playwright UI flow"
+}

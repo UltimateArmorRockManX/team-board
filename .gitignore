@@ -1,33 +1,4 @@
-# Session 1-2 submission: project code, configuration and required reports.
-/*
-!/.gitignore
-!/.npmrc
-!/.env.example
-!/package.json
-!/package-lock.json
-!/eslint.config.mjs
-!/playwright.config.ts
-!/README.md
-!/CLAUDE.md
-!/client/
-!/server/
-!/scripts/
-!/e2e/
-!/session01/
-!/docs/
-
-# Required documentation and evidence only.
-/docs/*
-!/docs/problem-statement.md
-!/docs/PRD.md
-!/docs/report-session01-02.md
-!/docs/evidence/
-/docs/evidence/*
-!/docs/evidence/verification.md
-!/docs/evidence/session01-structured.png
-!/docs/evidence/session02-board.png
-
-# Generated files, dependencies, secrets and local databases.
+# All ten sessions: keep source, reports, reproducible evidence and automation.
 node_modules/
 dist/
 .cache/
@@ -42,5 +13,6 @@ dist/
 coverage/
 playwright-report/
 test-results/
+.playwright-mcp/
 .DS_Store
 Thumbs.db
